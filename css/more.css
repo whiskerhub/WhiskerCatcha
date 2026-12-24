@@ -137,3 +137,4 @@
 .mx-simon.nine { grid-template-columns: repeat(3, 1fr); }
 .mx-maze div.goal { background: #e5484d; }
 .mx-maze div img { width: 100%; }
+.mx-nest .cb-box.small { pointer-events: auto; }
