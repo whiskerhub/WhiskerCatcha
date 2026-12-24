@@ -1,0 +1,139 @@
+/* Bölüm 25–50 ve sertifika ekranı için stiller */
+
+/* ---------- ortak ---------- */
+.text-input.plain { text-transform: none; letter-spacing: 0; }
+.mx-center { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0; }
+.mx-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+.mx-row.big { justify-content: center; margin: 16px 0; }
+.mx-readout { text-align: center; font-weight: 900; font-size: 2.2rem; margin: 6px 0; letter-spacing: .04em; }
+.mx-readout.small { font-size: 1rem; color: var(--muted); font-weight: 700; letter-spacing: 0; }
+.mx-bar { width: 100%; height: 14px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.mx-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--primary)); }
+.mx-sep { height: 2px; background: var(--line); margin: 10px 0; }
+.mx-phrase { font-size: 1.35rem; font-weight: 800; text-align: center; padding: 14px; background: var(--bg); border-radius: 12px; margin-bottom: 4px; word-break: break-word; }
+.mx-question { font-size: 1.4rem; font-weight: 800; text-align: center; padding: 22px 10px; min-height: 96px; }
+
+/* ---------- 25: kaydırıcı ---------- */
+.mx-track { position: relative; height: 14px; background: var(--line); border-radius: 99px; margin: 26px 16px; touch-action: none; cursor: pointer; }
+.mx-thumb { position: absolute; top: 50%; width: 32px; height: 32px; margin-left: -16px; transform: translateY(-50%); border-radius: 50%; background: var(--primary); border: 3px solid var(--ink); box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+
+/* ---------- 26 ve 38: kaçan kutu, tıklanan kedi ---------- */
+.mx-runarea { position: relative; height: 240px; background: var(--bg); border: 2px dashed var(--line); border-radius: 12px; overflow: hidden; touch-action: none; }
+.mx-runarea.short { height: 230px; }
+.mx-runner { position: absolute; transition: left .16s ease-out, top .16s ease-out; }
+.mx-runlabel { position: absolute; font-weight: 800; white-space: nowrap; transition: left .16s ease-out, top .16s ease-out; pointer-events: none; }
+.mx-clickcat { position: absolute; width: 62px; height: 62px; border: 0; background: none; font-size: 46px; line-height: 1; cursor: pointer; padding: 0; transition: transform .08s; }
+.mx-clickcat:active { transform: scale(.85); }
+
+/* ---------- 27: çerezler ---------- */
+.mx-cookies { display: grid; gap: 8px; }
+.mx-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; font-weight: 700; }
+.mx-switch i { position: relative; flex: none; width: 44px; height: 24px; border-radius: 99px; background: #c4c8d4; transition: background .15s; }
+.mx-switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.mx-switch.on i { background: var(--good); }
+.mx-switch.on i::after { transform: translateX(20px); }
+.mx-switch.locked { opacity: .6; cursor: default; }
+.mx-accept { width: 100%; margin-top: 12px; background: var(--good); border-color: #1f7a44; box-shadow: 0 3px 0 #1f7a44; }
+.mx-accept:hover:not(:disabled) { background: #36b36a; }
+
+/* ---------- 28: say ---------- */
+.mx-count { border-radius: 12px; border: 2px solid var(--line); }
+
+/* ---------- 29 ve 30: basılı tut, bekle ---------- */
+.mx-hold { width: 170px; height: 170px; border-radius: 50%; border: 5px solid var(--primary-dark); background: var(--primary); color: #fff; font-size: 1.3rem; font-weight: 900; letter-spacing: .08em; cursor: pointer; box-shadow: 0 6px 0 var(--primary-dark); user-select: none; -webkit-user-select: none; touch-action: none; transition: transform .1s, background .15s; }
+.mx-hold.on { background: var(--accent); transform: translateY(4px); box-shadow: 0 2px 0 var(--primary-dark); }
+.mx-banner { min-height: 1.5em; color: var(--bad); font-weight: 800; text-align: center; opacity: 0; transition: opacity .15s; }
+.mx-banner.show { opacity: 1; }
+.mx-still { font-size: 5rem; font-weight: 900; line-height: 1; color: var(--primary); }
+
+/* ---------- 32: göz kırpmayan kedi ---------- */
+.mx-faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.mx-face { aspect-ratio: 1; font-size: 2.3rem; line-height: 1; background: var(--bg); border: 2px solid var(--line); border-radius: 14px; cursor: pointer; padding: 0; }
+.mx-face:hover { border-color: var(--primary); }
+
+/* ---------- 33: klasik CAPTCHA turları ---------- */
+.tile.mx-emo { position: relative; border: 0; padding: 0; overflow: hidden; cursor: pointer; }
+.mx-e { position: absolute; line-height: 1; pointer-events: none; }
+.mx-e.dim { opacity: .5; }
+
+/* ---------- 34: dik kedi ---------- */
+.mx-rotstage { width: min(100%, 270px); aspect-ratio: 1; margin: 8px auto; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 16px; overflow: hidden; touch-action: none; cursor: grab; border: 2px solid var(--line); }
+.mx-rotimg { width: 78%; height: 78%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+
+/* ---------- 35: sahte kapat düğmeleri ---------- */
+.mx-desk { position: relative; height: 320px; background: var(--bg); border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+.mx-pop { position: absolute; width: 58%; min-width: 190px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; box-shadow: 0 5px 0 rgba(0, 0, 0, .18); padding: 8px 10px 22px; }
+.mx-poptitle { font-weight: 900; font-size: .8rem; padding-right: 30px; line-height: 1.2; }
+.mx-popbody { font-size: 1.9rem; text-align: center; margin: 4px 0; }
+.mx-popx { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: var(--bad); color: #fff; font-weight: 900; cursor: pointer; }
+.mx-popok { display: block; width: 100%; border: 0; border-radius: 6px; background: var(--good); color: #fff; font-weight: 900; padding: 8px; cursor: pointer; }
+.mx-real { position: absolute; left: 4px; bottom: 3px; width: 16px; height: 16px; padding: 0; line-height: 1; font-size: 12px; border: 1px solid #c4c8d4; border-radius: 3px; background: #f4f5f8; color: #9aa0b4; cursor: pointer; }
+
+/* ---------- 36: şifre kuralları ---------- */
+.mx-rules { list-style: none; padding: 0; margin: 4px 0 0; }
+.mx-rules li { padding: 7px 10px; border-radius: 8px; margin: 5px 0; font-weight: 700; font-size: .92rem; }
+.mx-rules li.ok { background: #e1f5e9; color: #1f7a44; }
+.mx-rules li.bad { background: #fde9e9; color: #b3302f; }
+
+/* ---------- 37: yeşili bekle ---------- */
+.mx-light { width: 160px; height: 160px; border-radius: 50%; border: 6px solid var(--ink); color: #fff; font-size: 1.2rem; font-weight: 900; letter-spacing: .06em; cursor: pointer; box-shadow: 0 6px 0 rgba(0, 0, 0, .25); transition: background .08s; user-select: none; -webkit-user-select: none; }
+
+/* ---------- 39: labirent ---------- */
+.mx-maze { display: grid; width: min(100%, 364px); aspect-ratio: 1; margin: 6px auto; touch-action: none; user-select: none; -webkit-user-select: none; border: 3px solid var(--ink); border-radius: 8px; overflow: hidden; }
+.mx-maze div { display: flex; align-items: center; justify-content: center; font-size: clamp(11px, 3.6vw, 18px); line-height: 1; }
+.mx-maze .w { background: #3a3d52; }
+.mx-maze .p { background: #fff; }
+.mx-maze .p.trail { background: #bcd7f5; }
+
+/* ---------- 40: farkları bul ---------- */
+.mx-spot { display: grid; gap: 3px; }
+.mx-spot .c { aspect-ratio: 1; font-size: clamp(16px, 5.5vw, 24px); line-height: 1; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.mx-spot .c.hit { background: #cdeedb; border-color: var(--good); }
+.mx-spot .c.miss { background: #fbd5d5; border-color: var(--bad); }
+
+/* ---------- 41: kedi Simon ---------- */
+.mx-simon { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(100%, 290px); margin: 8px auto; }
+.mx-simon .pad { aspect-ratio: 1; border-radius: 20px; font-size: 3rem; line-height: 1; border: 4px solid rgba(0, 0, 0, .15); opacity: .5; cursor: pointer; transition: opacity .1s, transform .1s, filter .1s; }
+.mx-simon .pad.lit { opacity: 1; transform: scale(1.05); filter: brightness(1.25); }
+
+/* ---------- 42: kayan bulmaca ---------- */
+.mx-slide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: min(100%, 330px); aspect-ratio: 1; margin: 8px auto; background: var(--line); padding: 3px; border-radius: 10px; }
+.mx-slide .t { position: relative; border: 0; padding: 0; border-radius: 6px; cursor: pointer; background-repeat: no-repeat; }
+.mx-slide .t span { position: absolute; top: 3px; left: 6px; font-size: .72rem; font-weight: 900; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+.mx-slide .e { background: var(--bg); border-radius: 6px; }
+
+/* ---------- 43: farklı renk ---------- */
+.mx-colors { display: grid; gap: 5px; width: min(100%, 370px); margin: 8px auto; }
+.mx-colors .c { aspect-ratio: 1; border: 0; border-radius: 8px; cursor: pointer; padding: 0; }
+
+/* ---------- 45: kaydır ---------- */
+.mx-card { width: 230px; height: 230px; border-radius: 18px; overflow: hidden; border: 3px solid var(--ink); background: #fff; touch-action: none; cursor: grab; box-shadow: 0 6px 0 rgba(0, 0, 0, .15); }
+.mx-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+
+/* ---------- 46: iç içe CAPTCHA ---------- */
+.mx-nest { padding: 12px; border: 2px solid var(--line); border-radius: 12px; margin-top: 8px; }
+.mx-nest.d0 { background: #fff; }
+.mx-nest.d1 { background: #f3f4f8; }
+.mx-nest.d2 { background: #e8eaf1; }
+.mx-nestrow { display: flex; align-items: center; gap: 12px; }
+.mx-nestlabel { font-weight: 800; }
+
+/* ---------- 47: düşen harfler ---------- */
+.mx-fall { position: relative; height: 330px; overflow: hidden; background: var(--bg); border: 2px solid var(--line); border-radius: 12px; touch-action: none; }
+.mx-fall .ltr { position: absolute; top: 0; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--primary); color: #fff; font-weight: 900; font-size: 1.1rem; cursor: pointer; padding: 0; box-shadow: 0 3px 0 var(--primary-dark); will-change: transform; }
+.mx-fall .ltr.wrong { background: var(--bad); }
+
+/* ---------- 48: flappy ---------- */
+.mx-flappy { display: block; width: min(100%, 360px); height: auto; aspect-ratio: 360 / 480; border-radius: 12px; border: 2px solid var(--line); touch-action: none; cursor: pointer; }
+
+/* ---------- sertifika ekranı ---------- */
+.cert-card { width: min(94vw, 760px); }
+.cert-form { display: grid; gap: 10px; max-width: 420px; margin: 18px auto 0; text-align: left; }
+.cert-form label { font-weight: 800; }
+.cert-result { margin-top: 18px; }
+.cert-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1130; border: 3px solid var(--ink); border-radius: 10px; background: #fff; margin-bottom: 12px; }
+
+.mx-code { font: 700 1.05rem "Courier New", monospace; padding: 14px 0; background: #f9f9f9; border: 1px solid #d3d3d3; cursor: pointer; }
+.mx-simon.nine { grid-template-columns: repeat(3, 1fr); }
+.mx-maze div.goal { background: #e5484d; }
+.mx-maze div img { width: 100%; }
