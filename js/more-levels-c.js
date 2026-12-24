@@ -232,7 +232,7 @@
   var UP = -Math.PI / 2, COLORS = ['#4aa3e0', '#7bc47f', '#e3b341', '#e0875a', '#f28b82', '#9aa5b1', '#6dd3c8'];
   function finalBay(cx, bw, R) {
     var by = 40, bh = 110;
-    var bay = { x: cx - bw / 2, y: by, w: bw, h: bh, a: UP, tol: 5, lines: [[cx - bw / 2, by, cx - bw / 2, by + bh], [cx + bw / 2, by, cx + bw / 2, by + bh]] };
+    var bay = { x: cx - bw / 2, y: by, w: bw, h: bh, a: UP, tol: 8, lines: [[cx - bw / 2, by, cx - bw / 2, by + bh], [cx + bw / 2, by, cx + bw / 2, by + bh]] };
     var parked = [{ x: cx - bw, y: by + 55, a: UP, color: R.pick(COLORS) }, { x: cx + bw, y: by + 55, a: UP, color: R.pick(COLORS) }];
     var deco = [];
     for (var k = -4; k <= 4; k++) { var lx = cx + (k + 0.5) * bw; if (Math.abs(k + 0.5) < 0.6) continue; deco.push([lx, by, lx, by + bh]); }
@@ -255,8 +255,8 @@
         ],
         bay: v.bay, parked: v.parked, deco: v.deco,
         lanes: [
-          { y: 225, dir: -1, speed: 100, count: 3, x0: 384 },
-          { y: 285, dir: 1, speed: 105, count: 3, x0: 384 }
+          { y: 225, dir: -1, speed: 83, count: 2, x0: 384 },
+          { y: 285, dir: 1, speed: 88, count: 2, x0: 384 }
         ],
         paint: function (c, W, H) {
           c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(354, 195, W - 354, 120);
